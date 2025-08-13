@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Portal</title>
+    <style>
+        body {
+
+            font-family: 'Arial', sans-serif;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .logo {
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #003366;
+            margin-bottom: 20px;
+            font-size: 30px;
+        }
+
+        .tabs {
+            width: fit-content;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            border: 1px solid #99B7D2;
+            padding: 5px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .tabs button {
+            border-radius: 6px;
+            padding: 9px 40px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-weight: bold;
+            color: #003366;
+            transition: all 0.3s ease;
+        }
+
+        .tabs button.active {
+            background-color: #003366;
+            color: #fff;
+            border-color: #003366;
+        }
+
+        form {
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            font-weight: bold;
+            margin: 10px 0 8px;
+            color: #4D4D4D;
+        }
+
+        input {
+            outline: none;
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #000000;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            font-size: 14px;
+        }
+
+        .reset-text {
+            font-size: 13px;
+            margin-top: 5px;
+            color: #8C8C8C;
+        }
+
+        .reset-text a {
+            color: red;
+            text-decoration: none;
+        }
+
+        .sign-btn {
+            background-color: #003366;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+
+        .sign-btn:hover {
+            background-color: #002244;
+        }
+
+
+
+
+
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .tabs {
+                /* flex-direction: column; */
+                width: 100%;
+            }
+
+            .tabs button {
+                width: 100%;
+                padding: 10px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h2 {
+                font-size: 20px;
+            }
+
+            input {
+                font-size: 13px;
+                padding: 10px;
+            }
+
+            .sign-btn {
+                font-size: 14px;
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <img src="./20250811_094653 2.png" alt="Logo" class="logo">
+        <h2>Sign In to access your portal</h2>
+
+        <div class="tabs">
+            <button id="studentTab" class="active">Student</button>
+            <button id="guardianTab">Guardian</button>
+        </div>
+
+        <form>
+            <label id="idLabel" for="idInput">Student ID</label>
+            <input type="text" id="idInput" placeholder="Enter your Student ID">
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password">
+
+            <p class="reset-text">
+                Forgot your password? <a href="#">Reset here</a>
+            </p>
+
+            <button type="submit" class="sign-btn">Sign In</button>
+        </form>
+    </div>
+    <!-- <div class="container">
+        <img src="logo.png" alt="Logo" class="logo">
+        <h2>Sign In to access your portal</h2>
+
+        <div class="tabs">
+            <button id="studentTab" class="active">Student</button>
+            <button id="guardianTab">Guardian</button>
+        </div>
+
+        <form>
+            <label id="idLabel" for="idInput">Student ID</label>
+            <input type="text" id="idInput" placeholder="Enter your Student ID">
+
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password">
+
+            <p class="reset-text">
+                Forgot your password? <a href="#">Reset here</a>
+            </p>
+
+            <button type="submit" class="sign-btn">Sign In</button>
+        </form>
+    </div> -->
+</body>
+
+</html>
+<script>
+    const studentTab = document.getElementById('studentTab');
+    const guardianTab = document.getElementById('guardianTab');
+    const idLabel = document.getElementById('idLabel');
+    const idInput = document.getElementById('idInput');
+
+    studentTab.addEventListener('click', () => {
+        studentTab.classList.add('active');
+        guardianTab.classList.remove('active');
+        idLabel.textContent = 'Student ID';
+        idInput.placeholder = 'Enter your Student ID';
+    });
+
+    guardianTab.addEventListener('click', () => {
+        guardianTab.classList.add('active');
+        studentTab.classList.remove('active');
+        idLabel.textContent = 'Guardian ID';
+        idInput.placeholder = 'Enter your Parent ID';
+    });
+
+</script>
